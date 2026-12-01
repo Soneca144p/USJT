@@ -136,8 +136,8 @@ public class Voo {
 
         int posicaoVoo = buscarVoo(codigoBusca);
 
-            if (voos[posicaoVoo].codigo == codigoBusca) {
-                System.out.printf("-= VOO ENCONTRADO =-\n");
+        if (posicaoVoo != -1) {
+            System.out.printf("-= VOO ENCONTRADO =-\n");
 
             if(voos[posicaoVoo].status.equals("DECOLOU")) {
                 System.out.println("Voo ja decolou e nao pode mais ser alterado, por gentileza tente outro voo.");
@@ -294,6 +294,16 @@ public class Voo {
             Main.gerenciarVoos();
         }
         }
+        else {
+            System.out.println("Voo não encontrado!");
+            System.out.printf("\n\nPressione ENTER para continuar ---");
+            sc.nextLine();
+            sc.nextLine();
+            Main.painelInicial();
+        }
+
+
+
     }
 
     //METODO DE EXIBICAO
@@ -321,6 +331,7 @@ public class Voo {
         Main.painelInicial();
     }
 
+    //METODO DE EXIBIR PAINEL
     public static void exibirPainelVoos(){
         Main.limparTerminal();
 
