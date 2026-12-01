@@ -17,7 +17,6 @@ public class Voo {
         return -1; // Retorna -1 se o voo não for encontrado
     }
 
-
     //METODO DE CADASTRO DOS VOOS
     public static void cadastrar(){
         if (quantidadeVoos >= voos.length) {
@@ -26,10 +25,8 @@ public class Voo {
             return;
         }
 
-
         Voo novoVoo = new Voo();
         String revisao;
-
 
         do {
             Main.limparTerminal();
@@ -41,26 +38,24 @@ public class Voo {
 
                 while (!sc.hasNextInt()) {
                     System.out.println("Digite um número válido!");
+                    System.out.print("Digite o código do voo novamente: ");
+                    
                     sc.nextLine();
 
-
-                    System.out.print("Digite o código do voo novamente: ");
                 }
             novoVoo.codigo = sc.nextInt();
             sc.nextLine();
 
-
             // Verifica se o código do voo já existe
             while (buscarVoo(novoVoo.codigo) != -1) {
                 System.out.println("Erro: Código de voo já existe. Tente novamente.");
+                System.out.print("Digite o codigo do Voo: ");
                 novoVoo.codigo = sc.nextInt();
                 sc.nextLine();
             }
 
-
             System.out.print("Digite a agencia dele: ");
             novoVoo.agencia = sc.nextLine();
-
 
             while (novoVoo.agencia.isBlank()) {
             System.out.println("O campo não pode ficar vazio!");
@@ -68,10 +63,8 @@ public class Voo {
             novoVoo.agencia = sc.nextLine();
             }
 
-
             System.out.print("Digite o destino dele: ");
             novoVoo.destino = sc.nextLine();
-
 
             while (novoVoo.destino.isBlank()) {
                 System.out.println("O campo não pode ficar vazio!");
@@ -79,10 +72,8 @@ public class Voo {
                 novoVoo.destino = sc.nextLine();
             }
 
-
             System.out.print("Digite o Horario de Embarque(HH:MM): ");
             novoVoo.horarioEmbarque = sc.nextLine();
-
 
             while (novoVoo.horarioEmbarque.isBlank()) {
                 System.out.println("O campo não pode ficar vazio!");
@@ -90,22 +81,17 @@ public class Voo {
                 novoVoo.horarioEmbarque = sc.nextLine();
             }
 
-
-
-
             System.out.printf("Digite o Horario de Saida(HH:MM): ");
             novoVoo.horarioSaida = sc.nextLine();
            
             //Compara se o horario de Saida é menor que o de Embarque
-            while(novoVoo.horarioEmbarque.compareTo(novoVoo.horarioSaida) >= 0){
+            while(novoVoo.horarioEmbarque.compareTo(novoVoo.horarioSaida) > 0){
                 Main.limparTerminal();
-                System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque\n");
+                System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque(%s)\n", novoVoo.horarioEmbarque);
                 System.out.print(" - Digite novamente o Horario de Saida(HH:MM): ");
                 novoVoo.horarioSaida = sc.nextLine();
 
-
             }
-
 
             while (novoVoo.horarioSaida.isBlank()) {
                 System.out.println("O campo não pode ficar vazio!");
@@ -113,30 +99,31 @@ public class Voo {
                 novoVoo.horarioSaida = sc.nextLine();
             }
 
-
             novoVoo.status = "PREVISTO";
 
-
             //REVISAO
+            Main.limparTerminal();
+            System.out.println("Código: " + novoVoo.codigo);
+            System.out.println("Agência: " + novoVoo.agencia);
+            System.out.println("Destino: " + novoVoo.destino);
+            System.out.println("Embarque: " + novoVoo.horarioEmbarque);
+            System.out.println("Saída: " + novoVoo.horarioSaida);
+            System.out.println("Status: " + novoVoo.status);
+
             System.out.printf("\n-= Informacaos estao corretas? =-");
             System.out.printf("\n-= S / N =-");
 
-
             revisao = sc.nextLine();
 
-
         }
-
 
         while (revisao.equalsIgnoreCase("N"));
             voos[quantidadeVoos] = novoVoo;
             quantidadeVoos++;
 
-
             System.out.printf("\n-= Voo Cadastrado com sucesso =-");
             System.out.printf("\n\nPressione ENTER para continuar ---");
             sc.nextLine();
-
 
             Main.gerenciarVoos();
     }
@@ -147,24 +134,19 @@ public class Voo {
         System.out.printf("-= Digite o código do voo que deseja alterar =-\n\n");
         int codigoBusca = sc.nextInt();
 
-
         int posicaoVoo = buscarVoo(codigoBusca);
-
 
             if (voos[posicaoVoo].codigo == codigoBusca) {
                 System.out.printf("-= VOO ENCONTRADO =-\n");
-
 
             if(voos[posicaoVoo].status.equals("DECOLOU")) {
                 System.out.println("Voo ja decolou e nao pode mais ser alterado, por gentileza tente outro voo.");
                 System.out.printf("\n\nPressione ENTER para continuar ---");
                 sc.nextLine();
 
-
                 Voo.editar();
             }
             else{            
-
 
                 System.out.printf("-=== ESCOLHA A OPCAO QUE DESEJA EDITAR DO VOO ===-\n");
                 System.out.printf("1- AGENCIA\n");
@@ -200,12 +182,11 @@ public class Voo {
 
 
                         //Compara se o horario de Saida é menor que o de Embarque
-                        while(voos[posicaoVoo].horarioEmbarque.compareTo(voos[posicaoVoo].horarioSaida) >= 0){
+                        while(voos[posicaoVoo].horarioEmbarque.compareTo(voos[posicaoVoo].horarioSaida) > 0){
                             Main.limparTerminal();
-                            System.out.printf("\nErro: O horario de Saida e maior que o Horario de Embarque\n");
+                            System.out.printf("\nErro: O horario de Saida(%s) e Menor que o Horario de Embarque \n", voos[posicaoVoo].horarioSaida);
                             System.out.print(" - Digite novamente o Horario de Embarque(HH:MM): ");
                             voos[posicaoVoo].horarioEmbarque = sc.nextLine();
-
 
                         }
                     break;
@@ -217,12 +198,11 @@ public class Voo {
 
 
                         //Compara se o horario de Saida é menor que o de Embarque
-                        while(voos[posicaoVoo].horarioSaida.compareTo(voos[posicaoVoo].horarioEmbarque) >= 0){
+                        while(voos[posicaoVoo].horarioSaida.compareTo(voos[posicaoVoo].horarioEmbarque) < 0){
                             Main.limparTerminal();
-                            System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque\n");
+                            System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque(%s)\n", voos[posicaoVoo].horarioEmbarque);
                             System.out.print(" - Digite novamente o Horario de Saida(HH:MM): ");
                             voos[posicaoVoo].horarioSaida = sc.nextLine();
-
 
                         }
                     break;
@@ -236,10 +216,8 @@ public class Voo {
                         System.out.printf("4- DECOLOU\n");
                         System.out.printf("0- CANCELAR\n");
 
-
                         int opcaoStatus = sc.nextInt();
                         sc.nextLine();
-
 
                             switch (opcaoStatus) {
                                 case 1:
@@ -316,17 +294,14 @@ public class Voo {
         }
     }
 
-
     //METODO DE EXIBICAO
     public static void exibir() {
         System.out.printf("-= Digite o código do voo a ser exibido =-\n\n");
         int codigoBusca = sc.nextInt();
         sc.nextLine();
 
-
         int posicao = buscarVoo(codigoBusca);
             if (posicao != -1) {
-
 
              System.out.println("Código: " + voos[posicao].codigo);
              System.out.println("Agência: " + voos[posicao].agencia);
@@ -335,29 +310,23 @@ public class Voo {
              System.out.println("Saída: " + voos[posicao].horarioSaida);
              System.out.println("Status: " + voos[posicao].status);
 
-
             } else {
                 System.out.println("Voo não encontrado!");
             }
-
 
         System.out.printf("\n\nPressione ENTER para continuar ---");
         sc.nextLine();
         Main.painelInicial();
     }
 
-
     public static void exibirPainelVoos(){
         Main.limparTerminal();
-
 
         for(int i = 1; i <= voos.length; i++){
             int posicao = buscarVoo(i);
             if (posicao != -1) {
 
-
                 System.out.printf("\n-= Voo %d =-\n\n",i);
-
 
                 System.out.println("Código: " + voos[posicao].codigo);
                 System.out.println("Agência: " + voos[posicao].agencia);
@@ -367,10 +336,9 @@ public class Voo {
                 System.out.println("Status: " + voos[posicao].status);
             }
         }
-        System.out.printf("Pressione ENTER para voltar ao painel inicial ---");
+        System.out.printf("\nPressione ENTER para voltar ao painel inicial ---");
         sc.nextLine();
     }
-
 
     //METODO DE EXCLUSÃO
     public static void excluir() {
@@ -378,14 +346,11 @@ public class Voo {
         int codigoBusca = sc.nextInt();
         sc.nextLine();
 
-
         int posicaoVoo = buscarVoo(codigoBusca);
-
 
         if (voos[posicaoVoo].codigo == codigoBusca) {
             System.out.printf("-= VOO ENCONTRADO =-\n");
             if(voos[posicaoVoo].status.equals("DECOLOU")) {
-
 
                 if (posicaoVoo != -1) {
                     for (int i = posicaoVoo; i < quantidadeVoos - 1; i++) {
@@ -406,7 +371,6 @@ public class Voo {
         else{
             System.out.println("Voo não encontrado!");
         }
-
 
         System.out.printf("\n\nPressione ENTER para continuar ---");
         sc.nextLine();

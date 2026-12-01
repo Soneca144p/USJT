@@ -6,9 +6,6 @@ public class Main{
    
     public static void main(String[] args){
 
-
-
-
         while(rodando == true){
             painelInicial();
             int acao = sc.nextInt();
@@ -33,14 +30,8 @@ public class Main{
             }
         }
 
-
-
-
         sc.close();
     }
-
-
-
 
     static void painelInicial(){
         limparTerminal();
@@ -49,16 +40,10 @@ public class Main{
         System.out.printf("Qual operação deseja realizar? ");
     }
 
-
-
-
     static void painelDeVoos(){
         limparTerminal();
         Voo.exibir();
     }
-
-
-
 
     static void gerenciarVoos(){
         limparTerminal();
@@ -71,14 +56,8 @@ public class Main{
         System.out.printf("4- Excluir Voo\n");
         System.out.printf("0- Voltar Para o Menu Inicial\n");
 
-
-
-
         System.out.printf("Qual ação deseja realizar? ");
         int opcao = sc.nextInt();
-
-
-
 
         switch(opcao){
             case 0:
@@ -106,22 +85,13 @@ public class Main{
                 break;
         }
 
-
-
-
     }
-
-
-
 
     //METODO DE LIMPAR TERMINAL
     static void limparTerminal(){
         try{
             String sistema = System.getProperty("os.name").toLowerCase();
-
-
-
-
+            
             if(sistema.contains("windows")){
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
             }
