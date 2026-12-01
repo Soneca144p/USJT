@@ -85,7 +85,7 @@ public class Voo {
             novoVoo.horarioSaida = sc.nextLine();
            
             //Compara se o horario de Saida é menor que o de Embarque
-            while(novoVoo.horarioEmbarque.compareTo(novoVoo.horarioSaida) > 0){
+            while(novoVoo.horarioEmbarque.compareTo(novoVoo.horarioSaida) >= 0){
                 Main.limparTerminal();
                 System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque(%s)\n", novoVoo.horarioEmbarque);
                 System.out.print(" - Digite novamente o Horario de Saida(HH:MM): ");
@@ -143,8 +143,9 @@ public class Voo {
                 System.out.println("Voo ja decolou e nao pode mais ser alterado, por gentileza tente outro voo.");
                 System.out.printf("\n\nPressione ENTER para continuar ---");
                 sc.nextLine();
+                sc.nextLine();
 
-                Voo.editar();
+                Main.gerenciarVoos();
             }
             else{            
 
@@ -182,7 +183,7 @@ public class Voo {
 
 
                         //Compara se o horario de Saida é menor que o de Embarque
-                        while(voos[posicaoVoo].horarioEmbarque.compareTo(voos[posicaoVoo].horarioSaida) > 0){
+                        while(voos[posicaoVoo].horarioEmbarque.compareTo(voos[posicaoVoo].horarioSaida) >= 0){
                             Main.limparTerminal();
                             System.out.printf("\nErro: O horario de Saida(%s) e Menor que o Horario de Embarque \n", voos[posicaoVoo].horarioSaida);
                             System.out.print(" - Digite novamente o Horario de Embarque(HH:MM): ");
@@ -198,7 +199,7 @@ public class Voo {
 
 
                         //Compara se o horario de Saida é menor que o de Embarque
-                        while(voos[posicaoVoo].horarioSaida.compareTo(voos[posicaoVoo].horarioEmbarque) < 0){
+                        while(voos[posicaoVoo].horarioSaida.compareTo(voos[posicaoVoo].horarioEmbarque) <= 0){
                             Main.limparTerminal();
                             System.out.printf("\nErro: O horario de Saida e menor que o Horario de Embarque(%s)\n", voos[posicaoVoo].horarioEmbarque);
                             System.out.print(" - Digite novamente o Horario de Saida(HH:MM): ");
@@ -208,8 +209,9 @@ public class Voo {
                     break;
                     //ALTERACAO DE STATUS
                     case 5:
-                        System.out.printf("Status atual: %s\n", voos[posicaoVoo].status);
+                        Main.limparTerminal();
                         System.out.printf("-=== DEFINA O NOVO STATUS DO VOO ===-\n");
+                        System.out.printf("\nStatus atual: %s\n\n", voos[posicaoVoo].status);
                         System.out.printf("1- CONFIRMADO\n");
                         System.out.printf("2- EMBARQUE EM CURSO\n");
                         System.out.printf("3- EMBARQUE ENCERRADO\n");
