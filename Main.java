@@ -81,7 +81,11 @@ public class Main{
                 break;
             default:
                 System.out.print("Erro: Ação inexistente");
-                rodando = false;
+                System.out.printf("\n\nPressione ENTER para tentar novamente ---");
+                sc.nextLine();
+                sc.nextLine();
+                
+                gerenciarVoos();
                 break;
         }
 
@@ -91,7 +95,7 @@ public class Main{
     static void limparTerminal(){
         try{
             String sistema = System.getProperty("os.name").toLowerCase();
-            
+
             if(sistema.contains("windows")){
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
             }
